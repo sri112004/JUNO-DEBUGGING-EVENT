@@ -1,0 +1,102 @@
+[
+  {
+    "question": "What is the output of: print(type([]))?",
+    "options": ["<class 'list'>", "<class 'dict'>", "<class 'tuple'>", "<class 'set'>"],
+    "correctAnswer": 0
+  },
+  {
+    "question": "In Java, which keyword is used to prevent method overriding?",
+    "options": ["static", "final", "abstract", "private"],
+    "correctAnswer": 1
+  },
+  {
+    "question": "What does '===' check in JavaScript?",
+    "options": ["Value only", "Type only", "Both value and type", "Reference only"],
+    "correctAnswer": 2
+  },
+  {
+    "question": "Which Python data structure is immutable?",
+    "options": ["List", "Dictionary", "Tuple", "Set"],
+    "correctAnswer": 2
+  },
+  {
+    "question": "What is the default access modifier in Java?",
+    "options": ["public", "private", "protected", "package-private"],
+    "correctAnswer": 3
+  },
+  {
+    "question": "Which method is used to add an element at the end of a list in Python?",
+    "options": ["add()", "append()", "insert()", "push()"],
+    "correctAnswer": 1
+  },
+  {
+    "question": "What is the output of: console.log(typeof null)?",
+    "options": ["null", "undefined", "object", "number"],
+    "correctAnswer": 2
+  },
+  {
+    "question": "Which loop is guaranteed to execute at least once?",
+    "options": ["for loop", "while loop", "do-while loop", "foreach loop"],
+    "correctAnswer": 2
+  },
+  {
+    "question": "In Python, what does the 'pass' statement do?",
+    "options": ["Exits the loop", "Skips iteration", "Does nothing", "Raises error"],
+    "correctAnswer": 2
+  },
+  {
+    "question": "What is method overloading in Java?",
+    "options": ["Same method name, different parameters", "Different method name, same parameters", "Inheritance", "Polymorphism"],
+    "correctAnswer": 0
+  },
+  {
+    "question": "Which JavaScript function is used to parse a string to an integer?",
+    "options": ["parseInt()", "parseFloat()", "Number()", "toInt()"],
+    "correctAnswer": 0
+  },
+  {
+    "question": "What is the time complexity of binary search?",
+    "options": ["O(n)", "O(log n)", "O(n^2)", "O(1)"],
+    "correctAnswer": 1
+  },
+  {
+    "question": "In Python, which keyword is used to create a function?",
+    "options": ["function", "def", "func", "define"],
+    "correctAnswer": 1
+  },
+  {
+    "question": "What does JVM stand for?",
+    "options": ["Java Virtual Machine", "Java Variable Method", "Java Version Manager", "Java Visual Mode"],
+    "correctAnswer": 0
+  },
+  {
+    "question": "Which operator is used for exponentiation in Python?",
+    "options": ["^", "**", "exp", "pow"],
+    "correctAnswer": 1
+  },
+  {
+    "question": "What is a closure in JavaScript?",
+    "options": ["A loop", "A function with access to outer scope", "An object", "A class"],
+    "correctAnswer": 1
+  },
+  {
+    "question": "Which collection in Java does not allow duplicate elements?",
+    "options": ["List", "Set", "Map", "Queue"],
+    "correctAnswer": 1
+  },
+  {
+    "question": "What is the output of: print(10 // 3) in Python?",
+    "options": ["3.33", "3", "4", "3.0"],
+    "correctAnswer": 1
+  },
+  {
+    "question": "Which keyword is used to handle exceptions in Java?",
+    "options": ["catch", "except", "handle", "error"],
+    "correctAnswer": 0
+  },
+  {
+    "question": "What does 'let' keyword do in JavaScript?",
+    "options": ["Declares a constant", "Declares a block-scoped variable", "Declares a global variable", "Declares a function"],
+    "correctAnswer": 1
+  }
+]

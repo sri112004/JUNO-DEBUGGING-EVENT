@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Round 1 - MCQ Challenge - 2K026</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .round-container {
+            min-height: 100vh;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .round-header {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .round-header h1 {
+            margin: 0;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .round-header h1 i {
+            color: var(--gold-primary);
+        }
+        
+        .fullscreen-prompt {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .prompt-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .prompt-box h2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .prompt-box h2 i {
+            color: var(--warning);
+            font-size: 2rem;
+        }
+        
+        .warning-text {
+            color: var(--coral);
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        
+        .round-content {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .progress-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .progress-label {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(15, 20, 25, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-primary), var(--cyan-primary));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+        
+        .question-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-dark);
+            min-height: 400px;
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .question-number-badge {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+            color: var(--bg-primary);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px var(--gold-glow);
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option {
+            background: rgba(15, 20, 25, 0.6);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 20px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .option:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            border-color: var(--cyan-primary);
+            background: rgba(0, 217, 255, 0.15);
+            box-shadow: 0 0 20px var(--cyan-glow);
+        }
+        
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+            color: var(--bg-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-letter {
+            background: linear-gradient(135deg, var(--cyan-primary), #00B8D4);
+            animation: pulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        .option.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--cyan-primary);
+            font-size: 1.5rem;
+        }
+        
+        .navigation-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .question-indicator {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold-primary);
+            font-weight: 700;
+            padding: 10px 25px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .submit-section {
+            text-align: center;
+        }
+        
+        .submit-section .btn {
+            min-width: 250px;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+        }
+        
+        .submit-section .btn i {
+            margin-right: 10px;
+        }
+        
+        .answered-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 20px;
+            color: var(--success);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 25px 20px;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .option {
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="round-container">
+        <header class="round-header">
+            <h1><i class="fas fa-list-check"></i> Round 1: MCQ Challenge</h1>
+            <div class="timer" id="timer">15:00</div>
+        </header>
+        
+        <div class="fullscreen-prompt" id="fullscreenPrompt">
+            <div class="prompt-box">
+                <h2><i class="fas fa-play-circle"></i> Ready to Start?</h2>
+                <p>Click the button below to begin Round 1.</p>
+                <p class="warning-text"><i class="fas fa-info-circle"></i> The round will start immediately and the timer will begin.</p>
+                <button class="btn btn-primary btn-large" id="enterFullscreenBtn">
+                    <i class="fas fa-rocket"></i> Start Round 1
+                </button>
+            </div>
+        </div>
+
+        <div class="round-content" id="roundContent" style="display:none;">
+            <div class="progress-section">
+                <div class="progress-info">
+                    <div class="progress-label">
+                        <i class="fas fa-tasks"></i>
+                        <span>Progress</span>
+                    </div>
+                    <div class="answered-count" id="answeredCount">
+                        <i class="fas fa-check-circle"></i>
+                        <span>0/20 Answered</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number-badge" id="questionBadge">Q1</div>
+                </div>
+                <div id="questionContainer"></div>
+            </div>
+            
+            <div class="navigation-section">
+                <div class="navigation">
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" id="prevBtn">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn btn-secondary" id="nextBtn">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="question-indicator" id="questionNumber">1 / 20</div>
+                </div>
+            </div>
+            
+            <div class="submit-section">
+                <button class="btn btn-success" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Submit Round 1
+                </button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/anti-cheat.js"></script>
+    <script type="module" src="js/round1.js"></script>
+</body>
+</html>

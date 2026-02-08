@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "students": {
+      ".read": true,
+      ".write": true,
+      "$studentId": {
+        ".validate": "newData.hasChildren(['studentId', 'username', 'status'])"
+      }
+    },
+    "admins": {
+      ".read": true,
+      ".write": true
+    },
+    "logs": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

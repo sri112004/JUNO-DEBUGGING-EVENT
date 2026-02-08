@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fullscreen Test</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="fullscreen-prompt" id="fullscreenPrompt">
+        <div class="prompt-box">
+            <h2><i class="fas fa-exclamation-triangle"></i> Fullscreen Test</h2>
+            <p>Click the button below to test fullscreen functionality.</p>
+            <p class="warning-text"><i class="fas fa-shield-alt"></i> This is a test page</p>
+            <button class="btn btn-primary btn-large" id="enterFullscreenBtn">
+                <i class="fas fa-expand"></i> Enter Fullscreen & Start
+            </button>
+            <div id="status" style="margin-top: 20px; color: var(--cyan-primary);"></div>
+        </div>
+    </div>
+
+    <div class="round-content" id="roundContent" style="display:none;">
+        <div style="background: var(--bg-card); padding: 40px; border-radius: 20px; text-align: center;">
+            <h1><i class="fas fa-check-circle"></i> Fullscreen Active!</h1>
+            <p style="font-size: 1.2rem; margin: 20px 0;">The fullscreen is working correctly.</p>
+            <button class="btn btn-danger" onclick="document.exitFullscreen()">
+                <i class="fas fa-compress"></i> Exit Fullscreen
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        
+        document.getElementById('enterFullscreenBtn').addEventListener('click', async () => {
+            statusDiv.textContent = 'Requesting fullscreen...';
+            
+            try {
+                await document.documentElement.requestFullscreen();
+                statusDiv.textContent = 'Fullscreen activated!';
+                statusDiv.style.color = 'var(--success)';
+                
+                setTimeout(() => {
+                    document.getElementById('fullscreenPrompt').style.display = 'none';
+                    document.getElementById('roundContent').style.display = 'block';
+                }, 500);
+            } catch (error) {
+                statusDiv.textContent = 'Error: ' + error.message;
+                statusDiv.style.color = 'var(--danger)';
+                console.error('Fullscreen error:', error);
+            }
+        });
+        
+        // Monitor fullscreen changes
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                console.log('Exited fullscreen');
+                document.getElementById('fullscreenPrompt').style.display = 'flex';
+                document.getElementById('roundContent').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

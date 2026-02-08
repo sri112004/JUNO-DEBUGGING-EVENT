@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Round 3 - Debugging - 2K026</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .round-container {
+            min-height: 100vh;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .round-header {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .round-header h1 {
+            margin: 0;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .round-header h1 i {
+            color: var(--gold-primary);
+        }
+        
+        .instructions {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .instructions h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: var(--cyan-primary);
+        }
+        
+        .instructions ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .instructions ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+        
+        .instructions ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--cyan-primary);
+        }
+        
+        .compiler-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .code-editor h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: var(--gold-primary);
+        }
+        
+        .compiler-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .compiler-controls .btn i {
+            margin-right: 8px;
+        }
+        
+        .output-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: var(--cyan-primary);
+        }
+        
+        .submit-section {
+            text-align: center;
+        }
+        
+        .submit-section .btn {
+            min-width: 250px;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="round-container">
+        <header class="round-header">
+            <h1><i class="fas fa-laptop-code"></i> Round 3: Live Debugging</h1>
+            <div class="timer" id="timer">20:00</div>
+        </header>
+        
+        <div class="fullscreen-prompt" id="fullscreenPrompt">
+            <div class="prompt-box">
+                <h2><i class="fas fa-play-circle"></i> Ready to Start?</h2>
+                <p>Click the button below to begin Round 3.</p>
+                <p class="warning-text"><i class="fas fa-info-circle"></i> The round will start immediately and the timer will begin.</p>
+                <button class="btn btn-primary btn-large" id="enterFullscreenBtn">
+                    <i class="fas fa-rocket"></i> Start Round 3
+                </button>
+            </div>
+        </div>
+
+        <div class="round-content" id="roundContent" style="display:none;">
+            <div class="instructions">
+                <h3 id="problemTitle"><i class="fas fa-code"></i> Debugging Challenge</h3>
+                <p id="bugCount" style="color: var(--gold-primary); font-weight: 600; margin-bottom: 15px;">
+                    <i class="fas fa-bug"></i> Bugs to fix: 4
+                </p>
+                <ul>
+                    <li>Fix all the bugs in the Java code</li>
+                    <li>Click "Run Code" to test your solution</li>
+                    <li>Code must compile and run successfully to earn full marks (50 points)</li>
+                    <li>Partial credit given for effort even if code doesn't compile</li>
+                </ul>
+            </div>
+
+            <div class="compiler-container">
+                <div class="code-editor">
+                    <h3><i class="fab fa-java"></i> Java Code Editor</h3>
+                    <textarea id="codeEditor" spellcheck="false"></textarea>
+                </div>
+                
+                <div class="compiler-controls">
+                    <button class="btn btn-primary" id="runBtn">
+                        <i class="fas fa-play"></i> Run Code
+                    </button>
+                    <button class="btn btn-secondary" id="clearOutputBtn">
+                        <i class="fas fa-eraser"></i> Clear Output
+                    </button>
+                </div>
+                
+                <div class="output-section">
+                    <h3><i class="fas fa-terminal"></i> Output</h3>
+                    <pre id="output"></pre>
+                </div>
+            </div>
+            
+            <div class="submit-section">
+                <button class="btn btn-success" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Submit Round 3
+                </button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/anti-cheat.js"></script>
+    <script type="module" src="js/compiler.js"></script>
+    <script type="module" src="js/round3.js"></script>
+</body>
+</html>

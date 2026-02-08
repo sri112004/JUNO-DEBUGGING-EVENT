@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2K026 - JUNO DEBUGGING EVENT</title>
+    <link rel="icon" type="image/png" href="images/juno logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-showcase {
+            margin-bottom: 50px;
+            animation: logoEntrance 1.2s ease-out;
+            position: relative;
+        }
+        
+        .logo-showcase::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+            animation: pulseGlow 3s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+        
+        .logo-container-main {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--gold-light);
+            animation: sparkleAnimation 2s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        .sparkle-1 {
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+        
+        .sparkle-2 {
+            top: 30%;
+            left: 5%;
+            animation-delay: 0.7s;
+        }
+        
+        .sparkle-3 {
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 1.4s;
+        }
+        
+        @keyframes sparkleAnimation {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+        
+        .logo-main {
+            width: 280px;
+            height: 280px;
+            filter: drop-shadow(0 0 40px var(--gold-glow));
+            animation: logoFloat 4s ease-in-out infinite, logoSpin 10s linear infinite, logoGlow 3s ease-in-out infinite;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .logo-main:hover {
+            transform: scale(1.15) rotate(10deg);
+            filter: drop-shadow(0 0 60px var(--gold-glow)) brightness(1.3);
+        }
+        
+        @keyframes logoSpin {
+            0% { transform: rotate(0deg) translateY(0px); }
+            25% { transform: rotate(3deg) translateY(-10px); }
+            50% { transform: rotate(0deg) translateY(-15px); }
+            75% { transform: rotate(-3deg) translateY(-10px); }
+            100% { transform: rotate(0deg) translateY(0px); }
+        }
+        
+        @keyframes logoGlow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 40px var(--gold-glow));
+            }
+            50% { 
+                filter: drop-shadow(0 0 70px var(--gold-glow)) drop-shadow(0 0 30px var(--cyan-glow)) brightness(1.2);
+            }
+        }
+        
+        .event-year {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 50%, var(--cyan-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+        
+        .event-title {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+        
+        .event-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            font-family: var(--font-body);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-large {
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            min-width: 200px;
+        }
+        
+        .btn i {
+            margin-right: 10px;
+        }
+        
+        /* Floating bugs decoration */
+        .bug-decoration {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.15;
+            color: var(--coral);
+            animation: floatBug 20s ease-in-out infinite;
+        }
+        
+        .bug-1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .bug-2 { top: 20%; right: 15%; animation-delay: 3s; }
+        .bug-3 { bottom: 15%; left: 20%; animation-delay: 6s; }
+        .bug-4 { bottom: 25%; right: 10%; animation-delay: 9s; }
+        
+        /* Particle effect */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            animation: particleFloat 15s linear infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <!-- Floating Bugs Decoration -->
+            <div class="bug-decoration bug-1"><i class="fas fa-bug"></i></div>
+            <div class="bug-decoration bug-2"><i class="fas fa-spider"></i></div>
+            <div class="bug-decoration bug-3"><i class="fas fa-bug"></i></div>
+            <div class="bug-decoration bug-4"><i class="fas fa-spider"></i></div>
+            
+            <!-- Particles Background -->
+            <div class="particles" id="particles"></div>
+            
+            <!-- Logo and Branding -->
+            <div class="logo-showcase">
+                <div class="logo-container-main">
+                    <img src="images/juno logo.png" alt="2K026 Logo" class="logo-main">
+                    <div class="sparkle sparkle-1"></div>
+                    <div class="sparkle sparkle-2"></div>
+                    <div class="sparkle sparkle-3"></div>
+                </div>
+                
+                <div class="event-year">2K026</div>
+            </div>
+            
+            <h1 class="event-title">JUNO DEBUGGING EVENT</h1>
+            <p class="event-subtitle">Hunt The Bugs • Fix The Code • Claim The Crown</p>
+            
+            <div class="button-group">
+                <button class="btn btn-primary btn-large" onclick="location.href='admin-login.html'">
+                    <i class="fas fa-crown"></i> Admin Portal
+                </button>
+                <button class="btn btn-secondary btn-large" onclick="location.href='student-login.html'">
+                    <i class="fas fa-code"></i> Student Arena
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

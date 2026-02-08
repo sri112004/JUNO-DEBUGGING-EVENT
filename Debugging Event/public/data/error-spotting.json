@@ -1,0 +1,41 @@
+{
+  "java": {
+    "lines": [
+      "public class Calculator {",
+      "    public static void main(String[] args) {",
+      "        int a = 10",
+      "        int b = 0;",
+      "        int result = a / b;",
+      "        System.out.println(\"Result: \" + result);",
+      "        String name = null;",
+      "        System.out.println(name.length());",
+      "        int[] arr = new int[5];",
+      "        System.out.println(arr[5]);",
+      "    }",
+      "}"
+    ],
+    "errorLines": [2, 4, 7, 9]
+  },
+  "python": {
+    "lines": [
+      "def calculate_average(numbers):",
+      "    total = 0",
+      "    for num in numbers",
+      "        total += num",
+      "    average = total / len(numbers)",
+      "    return average",
+      "",
+      "numbers = [10, 20, 30, 40]",
+      "result = calculate_average(numbers)",
+      "print('Average:', result)",
+      "",
+      "def divide(a, b):",
+      "    return a / b",
+      "",
+      "print(divide(10, 0))"
+    ],
+    "errorLines": [2, 14]
+  }
+}
+
+

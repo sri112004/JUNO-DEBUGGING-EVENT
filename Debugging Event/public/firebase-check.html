@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Configuration Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .check-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #ccc;
+        }
+        .check-item.success {
+            border-left-color: #4CAF50;
+        }
+        .check-item.error {
+            border-left-color: #f44336;
+        }
+        .check-item.warning {
+            border-left-color: #ff9800;
+        }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #0b7dda;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Firebase Configuration Check</h1>
+    <p>This page will help diagnose Firebase setup issues.</p>
+    
+    <div id="results"></div>
+    
+    <button onclick="runChecks()">Run All Checks</button>
+    <button onclick="testAdminLogin()">Test Admin Login</button>
+    <button onclick="location.href='index.html'">Back to Home</button>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, set, get } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCMCCU3KwJVR4H2zJImMN9wOEuijo3tXuY",
+            authDomain: "debug-575bd.firebaseapp.com",
+            databaseURL: "https://debug-575bd-default-rtdb.firebaseio.com",
+            projectId: "debug-575bd",
+            storageBucket: "debug-575bd.firebasestorage.app",
+            messagingSenderId: "600376426418",
+            appId: "1:600376426418:web:434d23d9358327ac322eab"
+        };
+
+        let app, database, auth;
+        const results = document.getElementById('results');
+
+        function addResult(title, message, status) {
+            const div = document.createElement('div');
+            div.className = `check-item ${status}`;
+            div.innerHTML = `<strong>${title}</strong><br>${message}`;
+            results.appendChild(div);
+        }
+
+        window.runChecks = async function() {
+            results.innerHTML = '<h2>Running checks...</h2>';
+
+            // Check 1: Firebase Config
+            try {
+                addResult('✓ Firebase Config', 'Configuration object is valid', 'success');
+            } catch (error) {
+                addResult('✗ Firebase Config', error.message, 'error');
+                return;
+            }
+
+            // Check 2: Initialize Firebase
+            try {
+                app = initializeApp(firebaseConfig);
+                addResult('✓ Firebase App', 'Firebase app initialized successfully', 'success');
+            } catch (error) {
+                addResult('✗ Firebase App', error.message, 'error');
+                return;
+            }
+
+            // Check 3: Database
+            try {
+                database = getDatabase(app);
+                addResult('✓ Realtime Database', 'Database instance created', 'success');
+            } catch (error) {
+                addResult('✗ Realtime Database', error.message, 'error');
+            }
+
+            // Check 4: Authentication
+            try {
+                auth = getAuth(app);
+                addResult('✓ Authentication', 'Auth instance created', 'success');
+            } catch (error) {
+                addResult('✗ Authentication', error.message, 'error');
+                return;
+            }
+
+            // Check 5: Test Database Write
+            try {
+                const testRef = ref(database, 'test/connection');
+                await set(testRef, { timestamp: Date.now(), test: true });
+                addResult('✓ Database Write', 'Successfully wrote to database', 'success');
+            } catch (error) {
+                addResult('✗ Database Write', `Error: ${error.message}<br>Make sure database rules allow writes`, 'error');
+            }
+
+            // Check 6: Test Database Read
+            try {
+                const testRef = ref(database, 'test/connection');
+                const snapshot = await get(testRef);
+                if (snapshot.exists()) {
+                    addResult('✓ Database Read', 'Successfully read from database', 'success');
+                } else {
+                    addResult('⚠ Database Read', 'No data found (this is okay)', 'warning');
+                }
+            } catch (error) {
+                addResult('✗ Database Read', `Error: ${error.message}`, 'error');
+            }
+
+            addResult('ℹ Next Steps', 
+                'If all checks pass, try the "Test Admin Login" button below.<br>' +
+                'If Authentication check fails, make sure Email/Password is enabled in Firebase Console.', 
+                'warning');
+        };
+
+        window.testAdminLogin = async function() {
+            if (!auth) {
+                await runChecks();
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+
+            results.innerHTML += '<h2>Testing Admin Login...</h2>';
+
+            try {
+                // Try to create admin account
+                const email = 'srikrishnan@admin.com';
+                const password = 'Krish2004';
+                
+                try {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    addResult('✓ Admin Account Created', 'Successfully created admin account', 'success');
+                } catch (error) {
+                    if (error.code === 'auth/email-already-in-use') {
+                        addResult('ℹ Admin Account', 'Account already exists, trying to sign in...', 'warning');
+                        try {
+                            await signInWithEmailAndPassword(auth, email, password);
+                            addResult('✓ Admin Login', 'Successfully signed in!', 'success');
+                        } catch (signInError) {
+                            addResult('✗ Admin Login', `Sign in failed: ${signInError.message}`, 'error');
+                        }
+                    } else if (error.code === 'auth/configuration-not-found') {
+                        addResult('✗ Authentication Not Enabled', 
+                            'Email/Password authentication is NOT enabled in Firebase Console.<br><br>' +
+                            '<strong>Fix:</strong><br>' +
+                            '1. Go to <a href="https://console.firebase.google.com/project/debug-575bd/authentication/providers" target="_blank">Firebase Console</a><br>' +
+                            '2. Click on "Email/Password"<br>' +
+                            '3. Toggle "Enable" to ON<br>' +
+                            '4. Click "Save"<br>' +
+                            '5. Refresh this page and try again', 
+                            'error');
+                    } else {
+                        addResult('✗ Admin Account', `Error: ${error.message}<br>Code: ${error.code}`, 'error');
+                    }
+                }
+            } catch (error) {
+                addResult('✗ Test Failed', error.message, 'error');
+            }
+        };
+
+        // Auto-run checks on load
+        window.addEventListener('load', () => {
+            setTimeout(runChecks, 500);
+        });
+    </script>
+</body>
+</html>

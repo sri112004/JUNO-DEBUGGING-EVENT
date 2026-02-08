@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - 2K026</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .dashboard-logo {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 0 15px var(--gold-glow));
+        }
+        
+        .dashboard-title {
+            margin: 0;
+        }
+        
+        .ranking-panel,
+        .stats-panel,
+        .data-management,
+        .data-view {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-dark);
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .ranking-panel h2,
+        .stats-panel h2,
+        .data-management h2,
+        .data-view h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .ranking-panel h2 i,
+        .stats-panel h2 i,
+        .data-management h2 i,
+        .data-view h2 i {
+            color: var(--gold-primary);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        
+        .stat-card h3 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-file-label {
+            position: relative;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <svg class="dashboard-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#F4D03F;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="50" cy="60" rx="12" ry="17" fill="url(#logoGold)"/>
+                    <circle cx="50" cy="40" r="9" fill="url(#logoGold)"/>
+                    <path d="M 42 35 L 45 27 L 48 35 L 50 25 L 52 35 L 55 27 L 58 35" 
+                          stroke="url(#logoGold)" stroke-width="2" fill="none"/>
+                    <path d="M 50 70 Q 30 80 25 100 M 50 70 Q 40 82 37 100 M 50 70 Q 50 85 50 100 M 50 70 Q 60 82 63 100 M 50 70 Q 70 80 75 100" 
+                          stroke="url(#logoGold)" stroke-width="2" fill="none"/>
+                </svg>
+                <h1 class="dashboard-title">Admin Control Center</h1>
+            </div>
+            <button class="btn btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </header>
+        
+        <div class="dashboard-content">
+            <section class="ranking-panel">
+                <h2><i class="fas fa-medal"></i> Top 6 Rankings</h2>
+                <div id="topRankings"></div>
+            </section>
+
+            <section class="stats-panel">
+                <h2><i class="fas fa-chart-bar"></i> Round Completion Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3><i class="fas fa-list-check"></i> Round 1</h3>
+                        <p class="stat-number" id="round1Count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3><i class="fas fa-bug"></i> Round 2</h3>
+                        <p class="stat-number" id="round2Count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3><i class="fas fa-laptop-code"></i> Round 3</h3>
+                        <p class="stat-number" id="round3Count">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="data-management">
+                <h2><i class="fas fa-database"></i> Data Management</h2>
+                <div class="button-group">
+                    <button class="btn btn-success" id="exportBtn">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </button>
+                    <label class="btn btn-info btn-file-label">
+                        <i class="fas fa-file-import"></i> Import from Excel
+                        <input type="file" id="importFile" accept=".xlsx" style="display:none">
+                    </label>
+                    <button class="btn btn-danger" id="resetBtn">
+                        <i class="fas fa-trash-alt"></i> Reset Website
+                    </button>
+                </div>
+            </section>
+
+            <section class="data-view">
+                <h2><i class="fas fa-users"></i> All Students Data</h2>
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-trophy"></i> Rank</th>
+                                <th><i class="fas fa-id-card"></i> Student ID</th>
+                                <th><i class="fas fa-user"></i> Name</th>
+                                <th><i class="fas fa-list-check"></i> Round 1</th>
+                                <th><i class="fas fa-bug"></i> Round 2</th>
+                                <th><i class="fas fa-laptop-code"></i> Round 3</th>
+                                <th><i class="fas fa-star"></i> Total</th>
+                                <th><i class="fas fa-signal"></i> Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

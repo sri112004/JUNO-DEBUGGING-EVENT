@@ -1,0 +1,34 @@
+Debugging Event Website - Project Structure
+============================================
+
+debugging-event/
+├── public/
+│   ├── index.html (Home/Landing Page)
+│   ├── admin-login.html
+│   ├── student-login.html
+│   ├── admin-dashboard.html
+│   ├── student-dashboard.html
+│   ├── round1.html (MCQ Module)
+│   ├── round2.html (Error Spotting)
+│   ├── round3.html (Debugging with Compiler)
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   ├── firebase-config.js
+│   │   ├── auth.js
+│   │   ├── admin.js
+│   │   ├── student.js
+│   │   ├── round1.js
+│   │   ├── round2.js
+│   │   ├── round3.js
+│   │   ├── anti-cheat.js
+│   │   └── compiler.js
+│   └── data/
+│       ├── mcq-questions.json
+│       ├── error-spotting.json
+│       └── debugging-code.json
+├── firebase.json
+├── .firebaserc
+├── firestore.rules
+├── database.rules.json
+└── README.md

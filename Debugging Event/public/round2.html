@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Round 2 - Error Spotting - 2K026</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .round-container {
+            min-height: 100vh;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .round-header {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .round-header h1 {
+            margin: 0;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .round-header h1 i {
+            color: var(--coral);
+        }
+        
+        .instructions-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .instructions-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: var(--cyan-primary);
+        }
+        
+        .instructions-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .instructions-card li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+        }
+        
+        .instructions-card li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--cyan-primary);
+        }
+        
+        .highlight-note {
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid var(--cyan-primary);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--cyan-primary);
+            font-weight: 600;
+        }
+        
+        .code-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .code-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-dark);
+        }
+        
+        .code-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .code-section h3 i {
+            color: var(--gold-primary);
+        }
+        
+        .code-container {
+            background: #0D1117;
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            font-family: var(--font-code);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .code-line {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 8px 12px;
+            margin: 4px 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .code-line:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .code-line input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--cyan-primary);
+        }
+        
+        .code-line.selected {
+            background: rgba(0, 217, 255, 0.15);
+            border-left: 4px solid var(--cyan-primary);
+            padding-left: 8px;
+        }
+        
+        .line-number {
+            color: var(--text-muted);
+            font-weight: 600;
+            min-width: 30px;
+            text-align: right;
+            user-select: none;
+        }
+        
+        .code-line label {
+            color: #C9D1D9;
+            cursor: pointer;
+            flex: 1;
+            user-select: none;
+        }
+        
+        .selection-counter {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-dark);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .counter-item {
+            text-align: center;
+        }
+        
+        .counter-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .counter-value {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+        }
+        
+        .submit-section {
+            text-align: center;
+        }
+        
+        .submit-section .btn {
+            min-width: 250px;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .code-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .code-container {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="round-container">
+        <header class="round-header">
+            <h1><i class="fas fa-bug"></i> Round 2: Error Spotting</h1>
+            <div class="timer" id="timer">10:00</div>
+        </header>
+        
+        <div class="fullscreen-prompt" id="fullscreenPrompt">
+            <div class="prompt-box">
+                <h2><i class="fas fa-play-circle"></i> Ready to Start?</h2>
+                <p>Click the button below to begin Round 2.</p>
+                <p class="warning-text"><i class="fas fa-info-circle"></i> The round will start immediately and the timer will begin.</p>
+                <button class="btn btn-primary btn-large" id="enterFullscreenBtn">
+                    <i class="fas fa-rocket"></i> Start Round 2
+                </button>
+            </div>
+        </div>
+
+        <div class="round-content" id="roundContent" style="display:none;">
+            <div class="instructions-card">
+                <h3><i class="fas fa-info-circle"></i> Instructions</h3>
+                <ul>
+                    <li>Click on the lines that contain errors to select them</li>
+                    <li>Maximum Score: 30 points (5 points per error)</li>
+                    <li>Total errors to find: 6 (4 in Java, 2 in Python)</li>
+                    <li>Find at least 3 errors correctly to unlock Round 3</li>
+                </ul>
+                <div class="highlight-note">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Selected lines will be highlighted in cyan blue</span>
+                </div>
+            </div>
+
+            <div class="selection-counter">
+                <div class="counter-item">
+                    <div class="counter-label">
+                        <i class="fas fa-check-square"></i>
+                        <span>Selected</span>
+                    </div>
+                    <div class="counter-value" id="selectedCount">0</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-label">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Target</span>
+                    </div>
+                    <div class="counter-value">6</div>
+                </div>
+            </div>
+
+            <div class="code-sections">
+                <div class="code-section">
+                    <h3><i class="fab fa-java"></i> Java Code</h3>
+                    <div class="code-container" id="javaCode"></div>
+                </div>
+                
+                <div class="code-section">
+                    <h3><i class="fab fa-python"></i> Python Code</h3>
+                    <div class="code-container" id="pythonCode"></div>
+                </div>
+            </div>
+            
+            <div class="submit-section">
+                <button class="btn btn-success" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Submit Round 2
+                </button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/anti-cheat.js"></script>
+    <script type="module" src="js/round2.js"></script>
+</body>
+</html>

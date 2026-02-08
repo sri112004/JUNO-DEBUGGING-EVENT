@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Compiler API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            font-family: 'Courier New', monospace;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .output {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+        }
+        .success {
+            color: #10b981;
+        }
+        .error {
+            color: #ef4444;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Compiler API</h1>
+        
+        <div class="info">
+            <strong>Instructions:</strong>
+            <ol>
+                <li>Open browser console (F12 → Console tab)</li>
+                <li>Click "Test API" button</li>
+                <li>Check the console for detailed logs</li>
+                <li>If you see errors, check your API credentials in compiler.js</li>
+            </ol>
+        </div>
+
+        <h3>Test Code:</h3>
+        <textarea id="testCode">public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+        System.out.println("API is working!");
+    }
+}</textarea>
+
+        <button onclick="testCompiler()">Test API</button>
+
+        <div class="output" id="output">Click "Test API" to check if your compiler is working...</div>
+    </div>
+
+    <script type="module">
+        import { JavaCompiler } from './js/compiler.js';
+        
+        const compiler = new JavaCompiler();
+        
+        window.testCompiler = async function() {
+            const code = document.getElementById('testCode').value;
+            const outputDiv = document.getElementById('output');
+            
+            outputDiv.textContent = '⏳ Testing API connection...\nCheck console (F12) for details...';
+            outputDiv.className = 'output';
+            
+            console.log('=== COMPILER API TEST ===');
+            console.log('Starting test...');
+            
+            try {
+                const result = await compiler.compile(code);
+                
+                console.log('Test Result:', result);
+                
+                const formatted = compiler.formatOutput(result);
+                const isSuccess = compiler.isSuccessful(result);
+                
+                outputDiv.textContent = formatted;
+                outputDiv.className = 'output ' + (isSuccess ? 'success' : 'error');
+                
+                if (isSuccess) {
+                    console.log('✅ API TEST PASSED!');
+                } else {
+                    console.log('❌ API TEST FAILED!');
+                    console.log('Possible issues:');
+                    console.log('1. Invalid API credentials');
+                    console.log('2. API rate limit exceeded');
+                    console.log('3. Network/CORS issues');
+                }
+            } catch (error) {
+                console.error('❌ TEST ERROR:', error);
+                outputDiv.textContent = '❌ Test failed: ' + error.message;
+                outputDiv.className = 'output error';
+            }
+        };
+    </script>
+</body>
+</html>

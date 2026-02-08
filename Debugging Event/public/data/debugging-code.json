@@ -1,0 +1,39 @@
+{
+  "problems": [
+    {
+      "id": 1,
+      "title": "Calculator Bug",
+      "code": "public class Calculator {\n    public static void main(String[] args) {\n        // Bug 1: Missing semicolon\n        int a = 10\n        int b = 5;\n        \n        // Bug 2: Division by zero\n        int result = a / 0;\n        System.out.println(\"Result: \" + result);\n        \n        // Bug 3: Array out of bounds\n        int[] nums = {1, 2, 3};\n        System.out.println(nums[3]);\n        \n        // Bug 4: Wrong method name\n        System.out.printline(\"Done\");\n    }\n}",
+      "bugs": 4,
+      "difficulty": "medium"
+    },
+    {
+      "id": 2,
+      "title": "String Processor",
+      "code": "public class StringProcessor {\n    public static void main(String[] args) {\n        // Bug 1: Null pointer\n        String text = null;\n        System.out.println(text.length());\n        \n        // Bug 2: Missing closing brace\n        if (text != null) {\n            System.out.println(\"Text is not null\");\n        \n        \n        // Bug 3: Wrong comparison\n        String name = \"Java\";\n        if (name = \"Java\") {\n            System.out.println(\"Name is Java\");\n        }\n        \n        // Bug 4: Missing semicolon\n        int count = 5\n        System.out.println(\"Count: \" + count);\n    }\n}",
+      "bugs": 4,
+      "difficulty": "medium"
+    },
+    {
+      "id": 3,
+      "title": "Loop Error",
+      "code": "public class LoopError {\n    public static void main(String[] args) {\n        // Bug 1: Infinite loop condition\n        for (int i = 0; i < 10; i--) {\n            System.out.println(i);\n        }\n        \n        // Bug 2: Array index error\n        int[] data = new int[5];\n        for (int i = 0; i <= 5; i++) {\n            data[i] = i * 2;\n        }\n        \n        // Bug 3: Missing semicolon\n        int sum = 0\n        \n        // Bug 4: Wrong method\n        System.out.print(\"Sum: \" + sum);\n        System.nextLine();\n    }\n}",
+      "bugs": 4,
+      "difficulty": "hard"
+    },
+    {
+      "id": 4,
+      "title": "Math Operations",
+      "code": "public class MathOperations {\n    public static void main(String[] args) {\n        // Bug 1: Missing semicolon\n        double x = 10.5\n        double y = 2.0;\n        \n        // Bug 2: Integer division issue\n        int result = 5 / 2;\n        System.out.println(\"Result: \" + result);\n        \n        // Bug 3: Modulo by zero\n        int mod = 10 % 0;\n        \n        // Bug 4: Unbalanced parentheses\n        int calc = (x + y * 2;\n        System.out.println(\"Calc: \" + calc);\n    }\n}",
+      "bugs": 4,
+      "difficulty": "medium"
+    },
+    {
+      "id": 5,
+      "title": "Array Handler",
+      "code": "public class ArrayHandler {\n    public static void main(String[] args) {\n        // Bug 1: Array initialization error\n        int[] numbers = new int[3]\n        numbers[0] = 10;\n        numbers[1] = 20;\n        numbers[2] = 30;\n        \n        // Bug 2: Out of bounds\n        System.out.println(numbers[3]);\n        \n        // Bug 3: Null array\n        int[] values = null;\n        System.out.println(values.length);\n        \n        // Bug 4: Wrong syntax\n        System.out.println(\"Total: \" + numbers[0] + numbers[1] + numbers[2]);\n    }\n}",
+      "bugs": 4,
+      "difficulty": "easy"
+    }
+  ]
+}
